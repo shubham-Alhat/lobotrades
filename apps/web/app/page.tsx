@@ -1,7 +1,14 @@
+import { Button } from "@/components/ui/button";
+
 export default function Home() {
   return (
     <>
-      <div>hello world and i am shubham alhat</div>
+      <div className="flex flex-col min-h-svh items-center justify-center">
+        <Button>Click me</Button>
+        <div>
+          <p>Hello , this is crypto trading terminal</p>
+        </div>
+      </div>
     </>
   );
 }
