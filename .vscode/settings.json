@@ -1,0 +1,7 @@
+{
+  "material-icon-theme.folders.associations": {
+    "engine": "core",
+    "gateway": "connection",
+    "ingestion": "import"
+  }
+}
