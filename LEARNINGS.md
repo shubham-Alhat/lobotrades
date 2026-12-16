@@ -84,7 +84,6 @@ we add this package name to apps or services where we want to use.
 {
     .
     .
-    .
     "dependencies":{
         "@repo/nameofpackage":"workspace*"
     }
