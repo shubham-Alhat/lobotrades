@@ -19,10 +19,6 @@ const latest = new Map<
   { buy: string; sell: string; price: string; ts: number }
 >();
 
-setInterval(() => {
-  console.table(Object.fromEntries(latest));
-}, 1000);
-
 const connectToBinance = () => {
   const ws = new WebSocket(
     `wss://data-stream.binance.vision/stream?streams=${streams}`,
@@ -36,12 +32,14 @@ const connectToBinance = () => {
     const { data } = JSON.parse(raw.data.toString());
     const mid = (Number(data.b) + Number(data.a)) / 2;
 
-    latest.set(data.s, {
-      buy: data.a, // best ask
-      sell: data.b, // best bid
-      price: mid.toFixed(10),
-      ts: Date.now(),
-    });
+    console.log("DATA : ", data);
+
+    // latest.set(data.s, {
+    //   buy: data.a, // best ask
+    //   sell: data.b, // best bid
+    //   price: mid.toFixed(10),
+    //   ts: Date.now(),
+    // });
   };
 
   ws.onerror = (e) => {
